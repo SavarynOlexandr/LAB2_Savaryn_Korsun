@@ -1,0 +1,55 @@
+# Student Projects API
+
+REST API для керування студентськими проєктами та командами. Реалізовано як лабораторну роботу за аналогією з прикладною Helpdesk API-архітектурою.
+
+## Функціональність
+
+- Створення команди, теми та опису курсового або командного проєкту.
+- Додавання учасників до команди.
+- Створення заявки та її перегляд куратором.
+- Схвалення або відхилення заявки з обов'язковим коментарем.
+- Створення етапів виконання та посилань на GitHub.
+- Послідовна зміна етапу: `Planned` -> `InProgress` -> `Done`.
+- Текстовий відгук і числова оцінка від куратора.
+
+## Запуск
+
+Для локального запуску без SQL Server API використовує EF Core InMemory у середовищі Development:
+
+```powershell
+dotnet restore StudentProjects.sln
+dotnet run --project StudentProjects.Api
+```
+
+Swagger UI доступний за адресою `/swagger`.
+
+Для SQL Server задайте рядок підключення у змінній середовища:
+
+```powershell
+$env:ConnectionStrings__StudentProjectsDatabase = "Server=(local)\SQLEXPRESS;Database=StudentProjectsDb;Integrated Security=True;TrustServerCertificate=True;"
+dotnet run --project StudentProjects.Api
+```
+
+## Основні маршрути
+
+- `POST /api/teams` — створити команду та заявку.
+- `GET /api/teams/{id}` — отримати команду.
+- `GET /api/requests?status=Pending` — отримати заявки.
+- `PATCH /api/requests/{id}/decision` — схвалити або відхилити заявку.
+- `POST /api/teams/{id}/stages` — створити етап.
+- `PATCH /api/teams/stages/{stageId}` — змінити статус етапу.
+- `POST /api/teams/{id}/feedback` — додати відгук куратором, заголовок `X-User-Id: 3`.
+- `GET /api/teams/{id}/feedback` — переглянути відгуки.
+- `GET /api/status` — перевірити стан API.
+
+## Початкові користувачі
+
+- `1` — лідер команди;
+- `2` — студент;
+- `3` — куратор.
+
+## Тестування
+
+```powershell
+dotnet test StudentProjects.sln
+```
