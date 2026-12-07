@@ -21,7 +21,9 @@ dotnet restore StudentProjects.sln
 dotnet run --project StudentProjects.Api
 ```
 
-Swagger UI доступний за адресою `/swagger`.
+Swagger UI доступний за адресою `/swagger`. При запуску з Visual Studio (профіль `https` або `http`) браузер відкриває його автоматично: `https://localhost:7052/swagger` або `http://localhost:5171/swagger`.
+
+Проєкт націлений на .NET 9, але завдяки `RollForward=Major` запускається й на новішому .NET (наприклад, 10), якщо .NET 9 не встановлено.
 
 Для SQL Server задайте рядок підключення у змінній середовища:
 

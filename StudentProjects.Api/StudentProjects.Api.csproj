@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Дозволяє запуск на новішому .NET (10), якщо .NET 9 не встановлено -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>
