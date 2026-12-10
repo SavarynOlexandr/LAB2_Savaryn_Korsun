@@ -55,3 +55,25 @@ dotnet run --project StudentProjects.Api
 ```powershell
 dotnet test StudentProjects.sln
 ```
+
+## CI/CD — лабораторна робота №4
+
+### Автоматична перевірка
+
+Workflow `.github/workflows/ci-cd.yml` запускається для Pull Request у `main` і для push у `main`. Він встановлює .NET 9, відновлює залежності, збирає solution у Release та запускає xUnit-тести. Публікація Docker image виконується лише після успішного build-and-test на `main`.
+
+### Docker та GHCR
+
+Для контейнеризації використовується наявний багатостадійний `StudentProjects.Api/Dockerfile`. Після успішної перевірки змін у `main` workflow збирає образ і публікує його до GitHub Container Registry (`ghcr.io`) з тегами `latest` та SHA коміту. Для цього використовується `GITHUB_TOKEN` з дозволом `packages: write`.
+
+### Jira через MCP
+
+Конфігурація `.vscode/mcp.json` підключає Atlassian MCP Server через Docker. Під час запуску VS Code запитує Jira URL, email і API token; токен вводиться як пароль і не зберігається в репозиторії. Для роботи потрібен встановлений Docker Desktop.
+
+Після злиття Pull Request workflow `.github/workflows/jira-update.yml` додає до Jira issue коментар із посиланням на Pull Request. У GitHub Settings → Secrets and variables → Actions потрібно створити secrets `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, а в Repository variables — `JIRA_ISSUE_KEY` зі значенням `T2T5-6`.
+
+### Copilot Agent та AI Code Review
+
+Файл `.github/copilot-instructions.md` задає Copilot контекст проєкту, правила реалізації, тестування та роботи з Jira. У VS Code відкрийте Copilot Chat в режимі Agent, дозвольте використання Atlassian MCP і попросіть прочитати issue `T2T5-6`, проаналізувати відповідні вимоги та код, запропонувати план і виконати зміни. Перед створенням Pull Request перегляньте diff і результати тестів.
+
+Copilot Code Review потрібно ввімкнути в налаштуваннях GitHub/Copilot для репозиторію та викликати для створеного Pull Request. Саме рев'ю виконується сервісом Copilot, а не цим GitHub Actions workflow.
