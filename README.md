@@ -64,11 +64,11 @@ Workflow `.github/workflows/ci-cd.yml` запускається для Pull Requ
 
 ### Docker та GHCR
 
-Для контейнеризації використовується наявний багатостадійний `StudentProjects.Api/Dockerfile`. Після успішної перевірки змін у `main` workflow збирає образ і публікує його до GitHub Container Registry (`ghcr.io`) з тегами `latest` та SHA коміту. Для цього використовується `GITHUB_TOKEN` з дозволом `packages: write`.
+Для контейнеризації використовується багатостадійний `StudentProjects.Api/Dockerfile`, який також використовується в `docker-compose.yaml`. На Pull Request workflow перевіряє збірку образу; після успішної перевірки push у `main` публікує образ до GitHub Container Registry (`ghcr.io`) з тегами `latest` та SHA коміту. Для цього використовується `GITHUB_TOKEN` з дозволом `packages: write`.
 
 ### Jira через MCP
 
-Конфігурація `.vscode/mcp.json` підключає Atlassian MCP Server через Docker. Під час запуску VS Code запитує Jira URL, email і API token; токен вводиться як пароль і не зберігається в репозиторії. Для роботи потрібен встановлений Docker Desktop.
+Конфігурація `.vscode/mcp.json` підключає Atlassian MCP Server через Docker до Jira `ta41-2026-team-5.atlassian.net`. VS Code запитує API token як пароль; він не зберігається у файлі. Для роботи потрібен Docker Desktop.
 
 Після злиття Pull Request workflow `.github/workflows/jira-update.yml` додає до Jira issue коментар із посиланням на Pull Request. У GitHub Settings → Secrets and variables → Actions потрібно створити secrets `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, а в Repository variables — `JIRA_ISSUE_KEY` зі значенням `T2T5-6`.
 
